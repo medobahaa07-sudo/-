@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+:root {
+  --bg-blush: #fff5f8;
+  --bg-rose-tint: #fce3ec;
+  --surface-pearl: rgba(255, 255, 255, 0.84);
+  --surface-pearl-solid: #fff9fb;
+  --border-rose: rgba(209, 91, 134, 0.24);
+  --rose-deep: #3d1529;
+  --rose-muted: #78415b;
+  --rose-primary: #c9386b;
+  --rose-bright: #e65f90;
+  --gold-champagne: #d99b43;
+  --gold-light: #f3c878;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-blush);
+    color: var(--rose-deep);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100svh;
+    background-image:
+      radial-gradient(circle at 12% 16%, rgba(255, 198, 218, 0.58) 0%, transparent 44%),
+      radial-gradient(circle at 88% 14%, rgba(250, 219, 170, 0.42) 0%, transparent 40%),
+      radial-gradient(circle at 82% 84%, rgba(247, 184, 210, 0.48) 0%, transparent 46%),
+      radial-gradient(circle at 18% 82%, rgba(252, 224, 186, 0.34) 0%, transparent 42%),
+      linear-gradient(180deg, #fff7fa 0%, #fdeaf1 52%, #f9dde8 100%);
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: 'Aref Ruqaa', 'Cairo', serif;
+}
+
+.font-body {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.rose-text-gradient {
+  background: linear-gradient(135deg, #a82052 0%, #d13b72 48%, #c7812f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rose-cta-button {
+  background: linear-gradient(135deg, #e05387 0%, #c93268 55%, #b12457 100%);
+  color: #fffafd;
+  box-shadow:
+    0 14px 30px -10px rgba(201, 50, 104, 0.48),
+    inset 0 1px 0 rgba(255, 232, 241, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rose-cta-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 18px 36px -10px rgba(201, 50, 104, 0.58),
+    inset 0 1px 0 rgba(255, 240, 246, 0.7);
+}
+
+.rose-cta-button:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.rose-cta-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.celebration-card {
+  background: var(--surface-pearl);
+  border: 1px solid var(--border-rose);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px -22px rgba(173, 58, 101, 0.22);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 3.5deg));
+  }
+}
+
+@keyframes floatMedium {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-11px) rotate(calc(var(--r, 0deg) - 3deg));
+  }
+}
+
+@keyframes marqueeGlowA {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.42;
+    filter: brightness(0.88);
+  }
+}
+
+@keyframes marqueeGlowB {
+  0%,
+  100% {
+    opacity: 0.42;
+    filter: brightness(0.88);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: scaleY(1.12) scaleX(0.92) rotate(3deg);
+    opacity: 1;
+  }
+  68% {
+    transform: scaleY(0.92) scaleX(1.06) rotate(-4deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.72;
+    transform: translateY(0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.65);
+  }
+}
+
+@keyframes heartbeatPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  14% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(1);
+    opacity: 0.86;
+  }
+  42% {
+    transform: scale(1.03);
+    opacity: 0.96;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.4s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMedium 4.2s ease-in-out infinite;
+}
+
+.animate-marquee-a {
+  animation: marqueeGlowA 1.15s ease-in-out infinite;
+}
+
+.animate-marquee-b {
+  animation: marqueeGlowB 1.15s ease-in-out infinite;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-candle-flicker {
+  animation: candleFlicker 0.95s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 0.85s ease-out forwards;
+}
+
+.animate-heartbeat-pulse {
+  animation: heartbeatPulse 0.92s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-marquee-a,
+  .animate-marquee-b,
+  .animate-fade-up,
+  .animate-modal-enter,
+  .animate-candle-flicker,
+  .animate-smoke-rise,
+  .animate-heartbeat-pulse {
+    animation: none;
+  }
+}

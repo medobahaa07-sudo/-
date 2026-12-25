@@ -1,0 +1,6 @@
+{
+  "name": "عيد ميلاد خالتاي",
+  "description": "هدية عيد ميلاد تفاعلية ومفاجأة عجلة الحظ الاحتفالية لخالتاي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
